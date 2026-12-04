@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>GX Glass Showcase</title>
+<link rel="stylesheet" href="../assets/vendor/inter/inter.css">
+<link rel="stylesheet" href="../assets/vendor/jetbrains-mono/jetbrains-mono.css">
+<link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="../assets/css/gx-glass.css?v=3">
+<style>
+  /* Showcase-only helpers (not part of the system) */
+  .demo-swatch { height: 56px; border-radius: var(--gx-r-md); box-shadow: inset 0 0 0 1px var(--gx-line); }
+  .demo-region { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: var(--gx-3); padding: 7px 0; font-size: var(--gx-fs-sm); }
+  .demo-region-bar { position: relative; height: 10px; }
+  .demo-region-bar > span { display: block; height: 100%; width: var(--w); background: var(--gx-chart-1); border-radius: 0 4px 4px 0; transition: filter var(--gx-dur-1); }
+  .demo-region:hover .demo-region-bar > span { filter: brightness(1.25); }
+  .demo-region-bar > b { position: absolute; top: 50%; left: calc(var(--w) + 8px); transform: translateY(-50%); color: var(--gx-text-1); font-weight: 500; font-variant-numeric: tabular-nums; font-size: var(--gx-fs-xs); }
+  [data-view]:not(.is-current) { display: none; }
+</style>
+</head>
+<body class="gx">
+<a class="gx-skip-link" href="#main">Skip to content</a>
+
+<div class="gx-app" data-sidebar="expanded">
+
+  <!-- ═════════ Sidebar ═════════ -->
+  <aside class="gx-sidebar" id="gxSidebar" aria-label="Primary">
+    <div class="gx-sidebar-head">
+      <a class="gx-brand" href="#overview">
+        <span class="gx-brand-mark" aria-hidden="true"><i class="fa-solid fa-cube"></i></span>
+        <span class="gx-brand-text">
+          <span class="gx-brand-name">Halcyon</span>
+          <span class="gx-brand-meta">acme / production</span>
+        </span>
+      </a>
+    </div>
+
+    <nav class="gx-sidebar-body">
+      <span class="gx-nav-label">Platform</span>
+      <ul class="gx-nav">
+        <li><a class="gx-nav-link" href="#overview" data-nav="overview" aria-current="page" data-gx-tip="Overview" data-gx-tip-pos="right"><i class="gx-nav-icon fa-solid fa-gauge-high" aria-hidden="true"></i><span class="gx-nav-text">Overview</span></a></li>
+        <li><a class="gx-nav-link" href="#overview" data-gx-tip="Deployments" data-gx-tip-pos="right"><i class="gx-nav-icon fa-solid fa-rocket" aria-hidden="true"></i><span class="gx-nav-text">Deployments</span><span class="gx-count">3</span></a></li>
+        <li><a class="gx-nav-link" href="#overview" data-gx-tip="Services" data-gx-tip-pos="right"><i class="gx-nav-icon fa-solid fa-server" aria-hidden="true"></i><span class="gx-nav-text">Services</span></a></li>
+        <li><a class="gx-nav-link" href="#overview" data-gx-tip="Logs" data-gx-tip-pos="right"><i class="gx-nav-icon fa-solid fa-terminal" aria-hidden="true"></i><span class="gx-nav-text">Logs</span><span class="gx-kbd">G L</span></a></li>
+        <li><a class="gx-nav-link" href="#overview" data-gx-tip="Databases" data-gx-tip-pos="right"><i class="gx-nav-icon fa-solid fa-database" aria-hidden="true"></i><span class="gx-nav-text">Databases</span></a></li>
+      </ul>
+      <span class="gx-nav-label">Workspace</span>
+      <ul class="gx-nav">
+        <li><a class="gx-nav-link" href="#components" data-nav="components" data-gx-tip="Components" data-gx-tip-pos="right"><i class="gx-nav-icon fa-solid fa-layer-group" aria-hidden="true"></i><span class="gx-nav-text">Components</span></a></li>
+        <li><a class="gx-nav-link" href="#overview" data-gx-tip="Team" data-gx-tip-pos="right"><i class="gx-nav-icon fa-solid fa-users" aria-hidden="true"></i><span class="gx-nav-text">Team</span></a></li>
+        <li><a class="gx-nav-link" href="#overview" data-gx-tip="Settings" data-gx-tip-pos="right"><i class="gx-nav-icon fa-solid fa-gear" aria-hidden="true"></i><span class="gx-nav-text">Settings</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="gx-sidebar-foot gx-stack gx-gap-3">
+      <div class="gx-sidebar-hide-collapsed gx-well gx-p-4">
+        <div class="gx-meter-row"><span class="gx-fs-xs">Build minutes</span><span class="gx-fs-xs"><b>7,420</b> / 10k</span></div>
+        <div class="gx-meter" role="meter" aria-label="Build minutes used" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="7420"><span style="--gx-value:74%"></span></div>
+      </div>
+      <div class="gx-user">
+        <span class="gx-avatar">AR</span>
+        <span class="gx-brand-text gx-grow"><span class="gx-user-name gx-truncate">Alex Rivera</span><span class="gx-user-role">Owner</span></span>
+      </div>
+    </div>
+  </aside>
+  <div class="gx-scrim" aria-hidden="true"></div>
+
+  <!-- ═════════ Main column ═════════ -->
+  <div class="gx-main">
+    <header class="gx-topbar">
+      <button type="button" class="gx-btn gx-btn-ghost gx-btn-icon gx-btn-sm" data-gx-sidebar-toggle aria-controls="gxSidebar" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ol class="gx-breadcrumb" aria-label="Breadcrumb">
+        <li><a href="#overview">acme</a></li>
+        <li><a href="#overview">production</a></li>
+        <li><span aria-current="page" id="crumb">Overview</span></li>
+      </ol>
+      <div class="gx-topbar-spacer"></div>
+      <button type="button" class="gx-search-trigger" data-gx-cmd-open aria-label="Search or jump to (Ctrl K)">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>Search or jump to…</span><kbd class="gx-kbd">Ctrl K</kbd>
+      </button>
+      <div class="gx-topbar-actions">
+        <span class="gx-status-pill gx-hide-sm"><span class="gx-ping" aria-hidden="true"></span>All systems normal</span>
+        <div class="gx-menu-anchor">
+          <button type="button" class="gx-btn gx-btn-ghost gx-btn-icon" data-gx-menu="menuNotif" aria-haspopup="menu" aria-expanded="false" aria-label="Notifications, 2 unread">
+            <i class="fa-regular fa-bell" aria-hidden="true"></i><span class="gx-ping" data-tone="accent" aria-hidden="true"></span>
+          </button>
+          <div class="gx-menu" id="menuNotif" role="menu" hidden style="min-width:300px">
+            <div class="gx-menu-header gx-between"><b class="gx-text-1 gx-fs-sm">Notifications</b><span class="gx-badge" data-tone="accent">2 new</span></div>
+            <button class="gx-menu-item" role="menuitem"><i class="fa-solid fa-rocket"></i><span class="gx-grow gx-truncate">api-gateway deployed to production</span></button>
+            <button class="gx-menu-item" role="menuitem"><i class="fa-solid fa-triangle-exclamation"></i><span class="gx-grow gx-truncate">billing-worker p95 above 400 ms</span></button>
+          </div>
+        </div>
+        <div class="gx-menu-anchor">
+          <button type="button" class="gx-btn gx-btn-ghost gx-btn-icon" data-gx-menu="menuUser" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu">
+            <span class="gx-avatar gx-avatar-sm">AR</span>
+          </button>
+          <div class="gx-menu" id="menuUser" role="menu" hidden>
+            <div class="gx-menu-header"><span class="gx-user-name">Alex Rivera</span><span class="gx-user-role">alex@acme.dev</span></div>
+            <button class="gx-menu-item" role="menuitem"><i class="fa-regular fa-user"></i>Profile</button>
+            <button class="gx-menu-item" role="menuitem" data-gx-cmd-open><i class="fa-solid fa-keyboard"></i>Command palette<span class="gx-kbd">Ctrl K</span></button>
+            <hr class="gx-menu-sep">
+            <button class="gx-menu-item" role="menuitem" data-tone="danger"><i class="fa-solid fa-right-from-bracket"></i>Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+      <!-- ═════════ View: Overview ═════════ -->
+      <section class="gx-page is-current" data-view="overview" aria-labelledby="t-overview">
+        <div class="gx-page-header">
+          <div>
+            <span class="gx-eyebrow">Production</span>
+            <h1 class="gx-page-title gx-mt-2" id="t-overview">Overview</h1>
+            <p class="gx-page-subtitle">Traffic, reliability and deployments across 14 services.</p>
+          </div>
+          <div class="gx-cluster gx-gap-3">
+            <div class="gx-segmented" role="radiogroup" aria-label="Time range">
+              <label><input type="radio" name="range" value="24h" checked><span>24h</span></label>
+              <label><input type="radio" name="range" value="7d"><span>7d</span></label>
+              <label><input type="radio" name="range" value="30d"><span>30d</span></label>
+            </div>
+            <button type="button" class="gx-btn gx-btn-primary" data-gx-open="modalDeploy"><i class="fa-solid fa-plus" aria-hidden="true"></i>New deployment</button>
+          </div>
+        </div>
+
+        <div class="gx-bento gx-stagger">
+          <!-- KPI tiles -->
+          <article class="gx-tile gx-span-3">
+            <div class="gx-tile-head"><span class="gx-tile-title"><span class="gx-icon-chip" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>Requests</span></div>
+            <div class="gx-kpi-value">12.9M</div>
+            <div class="gx-kpi-foot">
+              <span class="gx-delta" data-trend="good"><b><i class="fa-solid fa-arrow-up" aria-hidden="true"></i>8.2%</b><span>vs prior 24h</span></span>
+              <svg class="gx-kpi-spark" data-spark="42,45,44,48,47,51,50,53,55,54,58,61" aria-hidden="true"></svg>
+            </div>
+          </article>
+          <article class="gx-tile gx-span-3">
+            <div class="gx-tile-head"><span class="gx-tile-title"><span class="gx-icon-chip" data-tone="navy" aria-hidden="true"><i class="fa-solid fa-clock"></i></span>p95 latency</span></div>
+            <div class="gx-kpi-value">182<small>ms</small></div>
+            <div class="gx-kpi-foot">
+              <span class="gx-delta" data-trend="good"><b><i class="fa-solid fa-arrow-down" aria-hidden="true"></i>12 ms</b><span>vs prior 24h</span></span>
+              <svg class="gx-kpi-spark" data-spark="210,205,207,199,201,196,194,190,192,187,185,182" aria-hidden="true"></svg>
+            </div>
+          </article>
+          <article class="gx-tile gx-span-3">
+            <div class="gx-tile-head"><span class="gx-tile-title"><span class="gx-icon-chip" aria-hidden="true"><i class="fa-solid fa-circle-exclamation"></i></span>Error rate</span></div>
+            <div class="gx-kpi-value">0.21<small>%</small></div>
+            <div class="gx-kpi-foot">
+              <span class="gx-delta" data-trend="bad"><b><i class="fa-solid fa-arrow-up" aria-hidden="true"></i>0.04 pt</b><span>vs prior 24h</span></span>
+              <svg class="gx-kpi-spark" data-spark="15,16,15,17,16,18,17,19,18,20,19,21" aria-hidden="true"></svg>
+            </div>
+          </article>
+          <article class="gx-tile gx-span-3 is-active">
+            <div class="gx-tile-head"><span class="gx-tile-title"><span class="gx-icon-chip" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>Uptime, 30 days</span><span class="gx-badge gx-dotted" data-tone="success">Meeting SLO</span></div>
+            <div class="gx-kpi-value">99.982<small>%</small></div>
+            <div class="gx-kpi-foot"><span class="gx-delta" data-trend="flat"><b>SLO 99.95%</b><span>7m 46s budget left</span></span></div>
+          </article>
+
+          <!-- Traffic chart -->
+          <article class="gx-tile gx-span-8 gx-rows-2">
+            <div class="gx-tile-head">
+              <div>
+                <h2 class="gx-card-title">Requests per hour</h2>
+                <p class="gx-card-subtitle">Last 24 hours compared with the 24 hours before</p>
+              </div>
+              <div class="gx-legend" aria-hidden="true">
+                <span class="gx-legend-item"><span class="gx-legend-key" style="--gx-key:var(--gx-chart-1)"></span>Last 24h</span>
+                <span class="gx-legend-item"><span class="gx-legend-key" style="--gx-key:var(--gx-chart-2)"></span>Prior 24h</span>
+              </div>
+            </div>
+            <div class="gx-chart" id="trafficChart" role="img" aria-label="Line chart of requests per hour. Last 24 hours peaked at 742 thousand at 14:00; prior 24 hours peaked at 681 thousand."></div>
+          </article>
+
+          <!-- Region latency -->
+          <article class="gx-tile gx-span-4 gx-rows-2">
+            <div class="gx-tile-head">
+              <div>
+                <h2 class="gx-card-title">p95 latency by region</h2>
+                <p class="gx-card-subtitle">Milliseconds, last 24 hours</p>
+              </div>
+            </div>
+            <div id="regionBars" class="gx-stack gx-gap-1"></div>
+            <dl class="gx-kv gx-mt-auto gx-hairline-t" style="padding-top:var(--gx-4)">
+              <dt>Fastest</dt><dd>eu-west-1 · 96 ms</dd>
+              <dt>Slowest</dt><dd>ap-south-1 · 311 ms</dd>
+            </dl>
+          </article>
+
+          <!-- Usage meters -->
+          <article class="gx-tile gx-span-4">
+            <div class="gx-tile-head"><h2 class="gx-card-title">Plan usage</h2><span class="gx-badge">Resets in 9 days</span></div>
+            <div class="gx-stack gx-gap-4">
+              <div><div class="gx-meter-row"><span>Bandwidth</span><span><b>1.2 TB</b> / 2 TB</span></div><div class="gx-meter" role="meter" aria-label="Bandwidth" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><span style="--gx-value:60%"></span></div></div>
+              <div><div class="gx-meter-row"><span>Build minutes</span><span><b>7,420</b> / 10,000</span></div><div class="gx-meter" data-level="warn" role="meter" aria-label="Build minutes" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100"><span style="--gx-value:74%"></span></div></div>
+              <div><div class="gx-meter-row"><span>Log retention</span><span><b>93 GB</b> / 100 GB</span></div><div class="gx-meter" data-level="crit" role="meter" aria-label="Log retention" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100"><span style="--gx-value:93%"></span></div></div>
+            </div>
+          </article>
+
+          <!-- Activity -->
+          <article class="gx-tile gx-span-4">
+            <div class="gx-tile-head"><h2 class="gx-card-title">Activity</h2><a href="#overview" class="gx-fs-sm">View all</a></div>
+            <ul class="gx-feed">
+              <li class="gx-feed-item"><span class="gx-feed-dot" data-tone="success" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span class="gx-feed-text"><b>api-gateway</b> deployed <code>a3f9c1e</code></span><time class="gx-feed-time">2m</time></li>
+              <li class="gx-feed-item"><span class="gx-feed-dot" data-tone="warning" aria-hidden="true"><i class="fa-solid fa-exclamation"></i></span><span class="gx-feed-text"><b>billing-worker</b> p95 above 400 ms</span><time class="gx-feed-time">18m</time></li>
+              <li class="gx-feed-item"><span class="gx-feed-dot" data-tone="info" aria-hidden="true"><i class="fa-solid fa-user-plus"></i></span><span class="gx-feed-text"><b>Sam Chen</b> joined the team</span><time class="gx-feed-time">1h</time></li>
+            </ul>
+          </article>
+
+          <!-- Incident -->
+          <article class="gx-tile gx-span-4 gx-edge-soft">
+            <div class="gx-tile-head"><h2 class="gx-card-title">On call</h2><span class="gx-badge gx-dotted" data-tone="warning" data-pulse>1 open alert</span></div>
+            <div class="gx-row gx-gap-3">
+              <span class="gx-avatar gx-avatar-lg">MK</span>
+              <div class="gx-grow"><span class="gx-cell-title">Maya Kapoor</span><span class="gx-cell-sub">Primary until Fri 09:00</span></div>
+            </div>
+            <div class="gx-cluster gx-mt-auto" style="padding-top:var(--gx-4)">
+              <button type="button" class="gx-btn gx-btn-sm" data-gx-toast='{"title":"Paged Maya Kapoor","message":"They will get a call and a push notification.","tone":"info"}'><i class="fa-solid fa-phone" aria-hidden="true"></i>Page</button>
+              <button type="button" class="gx-btn gx-btn-sm gx-btn-ghost">Schedule</button>
+            </div>
+          </article>
+
+          <!-- Services table -->
+          <div class="gx-table-card gx-tile gx-span-12 gx-p-0" data-gx-table data-page-size="6">
+              <div class="gx-table-toolbar">
+                <h2 class="gx-card-title" style="margin-right:var(--gx-2)">Services</h2>
+                <div class="gx-input-group">
+                  <i class="gx-input-icon fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                  <input class="gx-input" type="search" placeholder="Filter by name, region, owner…" aria-label="Filter services" data-gx-table-search>
+                </div>
+                <button type="button" class="gx-chip" aria-pressed="false" data-gx-table-filter="status:healthy">Healthy</button>
+                <button type="button" class="gx-chip" aria-pressed="false" data-gx-table-filter="status:degraded">Degraded</button>
+                <button type="button" class="gx-chip" aria-pressed="false" data-gx-table-filter="status:deploying">Deploying</button>
+                <div class="gx-ml-auto gx-row gx-gap-2">
+                  <label class="gx-sr-only" for="density">Row density</label>
+                  <select class="gx-select" id="density" data-gx-density style="height:32px;width:auto;font-size:var(--gx-fs-sm)">
+                    <option value="compact">Compact</option><option value="default" selected>Default</option><option value="comfortable">Comfortable</option>
+                  </select>
+                  <button type="button" class="gx-btn gx-btn-sm" data-gx-toast='{"title":"Export started","message":"services.csv will download in a moment.","tone":"info"}'><i class="fa-solid fa-download" aria-hidden="true"></i><span class="gx-hide-sm">Export</span></button>
+                </div>
+              </div>
+              <div class="gx-bulkbar" hidden>
+                <span data-gx-bulk-count>0 rows selected</span>
+                <button type="button" class="gx-btn gx-btn-sm" data-gx-toast='{"title":"Redeploying selected services","tone":"accent"}'><i class="fa-solid fa-rotate" aria-hidden="true"></i>Redeploy</button>
+                <button type="button" class="gx-btn gx-btn-sm gx-btn-danger" data-gx-open="modalDelete"><i class="fa-regular fa-trash-can" aria-hidden="true"></i>Delete</button>
+                <button type="button" class="gx-btn gx-btn-sm gx-btn-ghost gx-ml-auto" data-gx-bulk-clear>Clear selection</button>
+              </div>
+              <div class="gx-table-scroll">
+                <table class="gx-table">
+                  <caption class="gx-sr-only">Services in production. Column headers with buttons can be sorted.</caption>
+                  <thead>
+                    <tr>
+                      <th class="gx-col-check" scope="col"><input type="checkbox" class="gx-check" aria-label="Select all visible rows"></th>
+                      <th scope="col" data-key="name" aria-sort="none"><button type="button" class="gx-sort">Service</button></th>
+                      <th scope="col" data-key="status" aria-sort="none"><button type="button" class="gx-sort">Status</button></th>
+                      <th scope="col" data-key="region" aria-sort="none"><button type="button" class="gx-sort">Region</button></th>
+                      <th scope="col" class="gx-num" data-key="p95" data-type="number" aria-sort="none"><button type="button" class="gx-sort">p95</button></th>
+                      <th scope="col" class="gx-num" data-key="rpm" data-type="number" aria-sort="none"><button type="button" class="gx-sort">Req / min</button></th>
+                      <th scope="col" data-key="deployed" data-type="number" aria-sort="none"><button type="button" class="gx-sort">Last deploy</button></th>
+                      <th scope="col" class="gx-col-actions"><span class="gx-sr-only">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="svcBody"></tbody>
+                </table>
+                <div class="gx-empty" data-gx-table-empty hidden>
+                  <span class="gx-empty-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+                  <span class="gx-empty-title">No services match</span>
+                  <span>Try a different name, or clear the status filter.</span>
+                </div>
+              </div>
+              <div class="gx-table-footer">
+                <span data-gx-table-info aria-live="polite"></span>
+                <nav class="gx-pagination" aria-label="Table pages"></nav>
+              </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════════ View: Components ═════════ -->
+      <section class="gx-page" data-view="components" aria-labelledby="t-components">
+        <div class="gx-page-header">
+          <div>
+            <span class="gx-eyebrow">Design system</span>
+            <h1 class="gx-page-title gx-mt-2" id="t-components"><span class="gx-text-gradient">GX Glass</span> components</h1>
+            <p class="gx-page-subtitle">Every building block, live. Classes are listed in docs/GX-GLASS-SPEC.md.</p>
+          </div>
+        </div>
+
+        <div class="gx-bento">
+          <section class="gx-card gx-tile gx-span-6 gx-p-0" aria-labelledby="c-btn">
+            <div class="gx-card-header"><div><h2 class="gx-card-title" id="c-btn">Buttons</h2><p class="gx-card-subtitle">.gx-btn + -primary / -ghost / -danger, -sm / -lg / -icon</p></div></div>
+            <div class="gx-card-body gx-stack">
+              <div class="gx-cluster"><button class="gx-btn gx-btn-primary">Primary</button><button class="gx-btn">Secondary</button><button class="gx-btn gx-btn-ghost">Ghost</button><button class="gx-btn gx-btn-danger">Delete</button></div>
+              <div class="gx-cluster"><button class="gx-btn gx-btn-primary gx-btn-sm">Small</button><button class="gx-btn gx-btn-lg">Large</button><button class="gx-btn gx-btn-icon" aria-label="Settings" data-gx-tip="Settings"><i class="fa-solid fa-gear" aria-hidden="true"></i></button><button class="gx-btn" disabled>Disabled</button></div>
+              <div class="gx-cluster"><button class="gx-btn gx-btn-primary" id="busyBtn"><i class="fa-solid fa-rocket" aria-hidden="true"></i>Click to load</button><span class="gx-help">Sets aria-busy="true" for 2 s</span></div>
+            </div>
+          </section>
+
+          <section class="gx-card gx-tile gx-span-6 gx-p-0" aria-labelledby="c-overlay">
+            <div class="gx-card-header"><div><h2 class="gx-card-title" id="c-overlay">Modals and toasts</h2><p class="gx-card-subtitle">Native &lt;dialog&gt; · GX.toast()</p></div></div>
+            <div class="gx-card-body gx-stack">
+              <div class="gx-cluster">
+                <button class="gx-btn gx-btn-primary" data-gx-open="modalDeploy">Control modal</button>
+                <button class="gx-btn gx-btn-danger" data-gx-open="modalDelete">Destructive confirm</button>
+                <button class="gx-btn" data-gx-cmd-open><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Command palette</button>
+              </div>
+              <div class="gx-cluster">
+                <button class="gx-btn gx-btn-sm" data-gx-toast='{"title":"Deployment live","message":"api-gateway a3f9c1e is serving 100% of traffic.","tone":"success"}'><span class="gx-ping" aria-hidden="true"></span>Success</button>
+                <button class="gx-btn gx-btn-sm" data-gx-toast='{"title":"Approaching build limit","message":"74% of build minutes used this cycle.","tone":"warning"}'><span class="gx-ping" style="--gx-ping:var(--gx-warning)" aria-hidden="true"></span>Warning</button>
+                <button class="gx-btn gx-btn-sm" data-gx-toast='{"title":"Deploy failed","message":"Health check timed out after 60 s on billing-worker.","tone":"danger","duration":0}'><span class="gx-ping" data-tone="danger" aria-hidden="true"></span>Error (sticky)</button>
+                <button class="gx-btn gx-btn-sm" data-gx-toast='{"title":"New version available","message":"Halcyon CLI 3.2 adds preview environments.","tone":"info"}'><span class="gx-ping" style="--gx-ping:var(--gx-info)" aria-hidden="true"></span>Info</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="gx-card gx-tile gx-span-6 gx-p-0" aria-labelledby="c-form">
+            <div class="gx-card-header"><div><h2 class="gx-card-title" id="c-form">Inputs</h2><p class="gx-card-subtitle">.gx-field · .gx-input · .gx-select · .gx-textarea</p></div></div>
+            <div class="gx-card-body">
+              <div class="gx-form-grid">
+                <div class="gx-field"><label class="gx-label" for="f1">Project name <span class="gx-req" aria-hidden="true">*</span></label><input class="gx-input" id="f1" placeholder="e.g. edge-cache" required><span class="gx-help">Lowercase letters, numbers and dashes.</span></div>
+                <div class="gx-field"><label class="gx-label" for="f2">Domain</label><input class="gx-input" id="f2" value="acme..dev" aria-invalid="true" aria-describedby="f2e"><span class="gx-error" id="f2e"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>Domain can't contain two dots in a row.</span></div>
+                <div class="gx-field"><label class="gx-label" for="f3">Runtime</label><select class="gx-select" id="f3"><option>Node.js 22</option><option>Python 3.13</option><option>Go 1.24</option></select></div>
+                <div class="gx-field"><label class="gx-label" for="f4">Search</label><div class="gx-input-group"><i class="gx-input-icon fa-solid fa-magnifying-glass" aria-hidden="true"></i><input class="gx-input" id="f4" type="search" placeholder="Search logs"><span class="gx-input-addon"><kbd class="gx-kbd">/</kbd></span></div></div>
+                <div class="gx-field gx-full"><label class="gx-label" for="f5">Build command</label><textarea class="gx-textarea gx-mono" id="f5">npm ci && npm run build</textarea></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="gx-card gx-tile gx-span-6 gx-p-0" aria-labelledby="c-sel">
+            <div class="gx-card-header"><div><h2 class="gx-card-title" id="c-sel">Selection controls</h2><p class="gx-card-subtitle">Switch · checkbox · radio · segmented · range · chip · tabs</p></div></div>
+            <div class="gx-card-body gx-stack">
+              <div>
+                <label class="gx-switch-row"><span><span class="gx-cell-title">Preview deployments</span><span class="gx-cell-sub">Deploy every pull request to its own URL</span></span><input type="checkbox" role="switch" class="gx-switch" checked></label>
+                <label class="gx-switch-row"><span><span class="gx-cell-title">Maintenance mode</span><span class="gx-cell-sub">Serve a static page to all visitors</span></span><input type="checkbox" role="switch" class="gx-switch"></label>
+              </div>
+              <div class="gx-cluster gx-gap-6">
+                <label class="gx-choice"><input type="checkbox" class="gx-check" checked>Email</label>
+                <label class="gx-choice"><input type="checkbox" class="gx-check">Slack</label>
+                <label class="gx-choice"><input type="radio" class="gx-radio" name="r1" checked>Weekly</label>
+                <label class="gx-choice"><input type="radio" class="gx-radio" name="r1">Daily</label>
+              </div>
+              <div class="gx-field"><div class="gx-between"><label class="gx-label" for="rng">Concurrency</label><output class="gx-mono gx-text-1 gx-fs-sm" for="rng"></output></div><input type="range" class="gx-range" id="rng" min="1" max="64" value="16" data-suffix=" workers"></div>
+              <div class="gx-cluster"><button class="gx-chip" aria-pressed="true">Errors</button><button class="gx-chip" aria-pressed="false">Warnings</button><button class="gx-chip" aria-pressed="false" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed')!=='true')"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add filter</button></div>
+              <div>
+                <div class="gx-tabs" role="tablist" aria-label="Log source">
+                  <button class="gx-tab" role="tab" id="tb1" aria-controls="tp1" aria-selected="true">Runtime<span class="gx-count">12</span></button>
+                  <button class="gx-tab" role="tab" id="tb2" aria-controls="tp2" aria-selected="false">Build</button>
+                  <button class="gx-tab" role="tab" id="tb3" aria-controls="tp3" aria-selected="false">Edge</button>
+                </div>
+                <div id="tp1" role="tabpanel" aria-labelledby="tb1" class="gx-fs-sm gx-mt-4 gx-mono gx-text-3">12 runtime events in the last hour.</div>
+                <div id="tp2" role="tabpanel" aria-labelledby="tb2" class="gx-fs-sm gx-mt-4 gx-mono gx-text-3" hidden>Last build finished in 48 s.</div>
+                <div id="tp3" role="tabpanel" aria-labelledby="tb3" class="gx-fs-sm gx-mt-4 gx-mono gx-text-3" hidden>Edge cache hit ratio 94.1%.</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="gx-card gx-tile gx-span-4 gx-p-0" aria-labelledby="c-badge">
+            <div class="gx-card-header"><div><h2 class="gx-card-title" id="c-badge">Status</h2><p class="gx-card-subtitle">.gx-badge[data-tone] — always a word</p></div></div>
+            <div class="gx-card-body gx-stack">
+              <div class="gx-cluster">
+                <span class="gx-badge gx-dotted" data-tone="success">Healthy</span>
+                <span class="gx-badge gx-dotted" data-tone="warning" data-pulse>Degraded</span>
+                <span class="gx-badge gx-dotted" data-tone="danger">Down</span>
+                <span class="gx-badge gx-dotted" data-tone="info">Queued</span>
+                <span class="gx-badge gx-dotted" data-tone="accent" data-pulse>Deploying</span>
+                <span class="gx-badge" data-tone="neutral">Archived</span>
+              </div>
+              <div class="gx-row"><span class="gx-avatar-stack"><span class="gx-avatar">AR</span><span class="gx-avatar">MK</span><span class="gx-avatar">SC</span></span><span class="gx-fs-sm">3 maintainers</span></div>
+              <div class="gx-progress" role="progressbar" aria-label="Loading"></div>
+              <div class="gx-stack gx-gap-2" aria-hidden="true"><span class="gx-skeleton" style="width:70%"></span><span class="gx-skeleton" style="width:90%"></span><span class="gx-skeleton" style="width:45%"></span></div>
+            </div>
+          </section>
+
+          <section class="gx-card gx-tile gx-span-4 gx-p-0" aria-labelledby="c-surf">
+            <div class="gx-card-header"><div><h2 class="gx-card-title" id="c-surf">Surfaces</h2><p class="gx-card-subtitle">.gx-glass-subtle / default / -strong · .gx-edge-glow</p></div></div>
+            <div class="gx-card-body gx-grid" style="--gx-min:110px">
+              <div class="gx-glass gx-glass-subtle gx-p-4 gx-r-lg gx-fs-xs">Subtle</div>
+              <div class="gx-glass gx-p-4 gx-r-lg gx-fs-xs">Default</div>
+              <div class="gx-glass gx-glass-strong gx-p-4 gx-r-lg gx-fs-xs">Strong</div>
+              <div class="gx-glass gx-edge-glow gx-p-4 gx-r-lg gx-fs-xs gx-text-1">Glow edge</div>
+              <div class="gx-well gx-p-4 gx-fs-xs">Well</div>
+              <div class="gx-glass gx-interactive gx-p-4 gx-r-lg gx-fs-xs">Hover me</div>
+            </div>
+          </section>
+
+          <section class="gx-card gx-tile gx-span-4 gx-p-0" aria-labelledby="c-tok">
+            <div class="gx-card-header"><div><h2 class="gx-card-title" id="c-tok">Brand palette</h2><p class="gx-card-subtitle">Fills use these exactly; text uses deeper steps where needed</p></div></div>
+            <div class="gx-card-body gx-grid" style="--gx-min:64px;--gx-gap:10px">
+              <div><div class="demo-swatch" style="background:#1E3A8A"></div><span class="gx-id gx-mt-2">Navy #1E3A8A</span></div>
+              <div><div class="demo-swatch" style="background:#F97316;box-shadow:var(--gx-glow-orange)"></div><span class="gx-id gx-mt-2">Orange #F97316</span></div>
+              <div><div class="demo-swatch" style="background:#F3F6FB"></div><span class="gx-id gx-mt-2">Canvas #F3F6FB</span></div>
+              <div><div class="demo-swatch" style="background:#FFFFFF"></div><span class="gx-id gx-mt-2">White #FFFFFF</span></div>
+              <div><div class="demo-swatch" style="background:#334155"></div><span class="gx-id gx-mt-2">Text #334155</span></div>
+              <div><div class="demo-swatch" style="background:#64748B"></div><span class="gx-id gx-mt-2">Secondary #64748B</span></div>
+              <div><div class="demo-swatch" style="background:#16A34A"></div><span class="gx-id gx-mt-2">Success #16A34A</span></div>
+              <div><div class="demo-swatch" style="background:#DC2626"></div><span class="gx-id gx-mt-2">Danger #DC2626</span></div>
+            </div>
+          </section>
+
+          <section class="gx-card gx-tile gx-span-12 gx-p-0" aria-labelledby="c-empty">
+            <div class="gx-card-header"><div><h2 class="gx-card-title" id="c-empty">Empty state</h2><p class="gx-card-subtitle">.gx-empty — say what's missing and what to do next</p></div></div>
+            <div class="gx-empty">
+              <span class="gx-empty-icon" aria-hidden="true"><i class="fa-solid fa-key"></i></span>
+              <span class="gx-empty-title">No API keys yet</span>
+              <span>Create a key to call the Halcyon API from CI or your own scripts.</span>
+              <button class="gx-btn gx-btn-primary gx-mt-4"><i class="fa-solid fa-plus" aria-hidden="true"></i>Create API key</button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="gx-footer"><span>Halcyon · GX Glass v2.0</span><span class="gx-mono">region: auto · build 2026.10.02</span></footer>
+  </div>
+</div>
+
+<!-- ═════════ Modal: New deployment (control modal) ═════════ -->
+<dialog class="gx-modal" id="modalDeploy" data-size="lg" aria-labelledby="mdTitle" aria-describedby="mdDesc">
+  <form method="dialog" id="deployForm" style="display:contents">
+    <div class="gx-modal-header">
+      <span class="gx-modal-icon" aria-hidden="true"><i class="fa-solid fa-rocket"></i></span>
+      <div>
+        <h2 class="gx-modal-title" id="mdTitle">New deployment</h2>
+        <p class="gx-modal-desc" id="mdDesc">Build a branch and roll it out. Production rollouts are gradual and can be reverted.</p>
+      </div>
+      <button type="button" class="gx-btn gx-btn-ghost gx-btn-icon gx-btn-sm" data-gx-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="gx-modal-body">
+      <div class="gx-form-grid">
+        <div class="gx-field"><label class="gx-label" for="mdSvc">Service</label><select class="gx-select" id="mdSvc"><option>api-gateway</option><option>billing-worker</option><option>edge-cache</option></select></div>
+        <div class="gx-field"><label class="gx-label" for="mdBranch">Branch</label><div class="gx-input-group"><i class="gx-input-icon fa-solid fa-code-branch" aria-hidden="true"></i><input class="gx-input gx-mono" id="mdBranch" value="main" autofocus></div></div>
+        <fieldset class="gx-fieldset gx-full">
+          <legend class="gx-label">Environment</legend>
+          <div class="gx-segmented" role="radiogroup" aria-label="Environment">
+            <label><input type="radio" name="env" value="preview"><span><i class="fa-solid fa-flask" aria-hidden="true"></i>Preview</span></label>
+            <label><input type="radio" name="env" value="staging"><span><i class="fa-solid fa-vial" aria-hidden="true"></i>Staging</span></label>
+            <label><input type="radio" name="env" value="production" checked><span><i class="fa-solid fa-globe" aria-hidden="true"></i>Production</span></label>
+          </div>
+        </fieldset>
+        <div class="gx-field gx-full">
+          <div class="gx-between"><label class="gx-label" for="mdInst">Instances</label><output class="gx-mono gx-text-1 gx-fs-sm" for="mdInst"></output></div>
+          <input type="range" class="gx-range" id="mdInst" min="1" max="32" value="6" data-suffix=" instances">
+          <span class="gx-help">Rollout adds instances in batches of 25%.</span>
+        </div>
+      </div>
+      <div class="gx-well" style="padding:0 var(--gx-4)">
+        <label class="gx-switch-row"><span><span class="gx-cell-title">Auto-scale</span><span class="gx-cell-sub">Add instances when CPU stays above 70%</span></span><input type="checkbox" role="switch" class="gx-switch" checked></label>
+        <label class="gx-switch-row"><span><span class="gx-cell-title">Run migrations</span><span class="gx-cell-sub">Before traffic shifts to the new version</span></span><input type="checkbox" role="switch" class="gx-switch"></label>
+        <label class="gx-switch-row"><span><span class="gx-cell-title">Notify #deploys</span><span class="gx-cell-sub">Post start and finish to Slack</span></span><input type="checkbox" role="switch" class="gx-switch" checked></label>
+      </div>
+      <div class="gx-field"><label class="gx-label" for="mdEnv">Environment variables</label><textarea class="gx-textarea gx-mono" id="mdEnv" placeholder="KEY=value, one per line">LOG_LEVEL=info
+FEATURE_EDGE_CACHE=true</textarea></div>
+    </div>
+    <div class="gx-modal-footer">
+      <a href="#components" class="gx-fs-sm"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Deployment docs</a>
+      <button type="button" class="gx-btn gx-btn-ghost" data-gx-close>Cancel</button>
+      <button type="submit" class="gx-btn gx-btn-primary" id="mdSubmit"><i class="fa-solid fa-rocket" aria-hidden="true"></i>Deploy</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ═════════ Modal: Destructive confirm ═════════ -->
+<dialog class="gx-modal" id="modalDelete" data-size="sm" aria-labelledby="mxTitle" aria-describedby="mxDesc">
+  <div class="gx-modal-header" data-tone="danger">
+    <span class="gx-modal-icon" aria-hidden="true"><i class="fa-regular fa-trash-can"></i></span>
+    <div>
+      <h2 class="gx-modal-title" id="mxTitle">Delete services?</h2>
+      <p class="gx-modal-desc" id="mxDesc">This removes their deployments, logs and domains. It can't be undone.</p>
+    </div>
+  </div>
+  <div class="gx-modal-body">
+    <div class="gx-field"><label class="gx-label" for="mxConfirm">Type <code class="gx-text-1">delete</code> to confirm</label><input class="gx-input gx-mono" id="mxConfirm" autocomplete="off" autofocus></div>
+  </div>
+  <div class="gx-modal-footer">
+    <button type="button" class="gx-btn gx-btn-ghost gx-push" data-gx-close>Cancel</button>
+    <button type="button" class="gx-btn gx-btn-danger" id="mxGo" disabled>Delete permanently</button>
+  </div>
+</dialog>
+
+<!-- ═════════ Command palette ═════════ -->
+<dialog class="gx-modal gx-cmd" aria-label="Command palette">
+  <div class="gx-cmd-search">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input type="text" placeholder="Type a command or search…" role="combobox" aria-expanded="true" aria-controls="cmdList" aria-autocomplete="list">
+    <kbd class="gx-kbd">Esc</kbd>
+  </div>
+  <ul class="gx-cmd-list" id="cmdList" role="listbox" aria-label="Commands">
+    <li class="gx-cmd-group" role="presentation">Navigate</li>
+    <li role="presentation"><button type="button" class="gx-cmd-item" data-go="overview"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i>Overview<span class="gx-kbd">G O</span></button></li>
+    <li role="presentation"><button type="button" class="gx-cmd-item" data-go="components" data-keywords="design system ui"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Components<span class="gx-kbd">G C</span></button></li>
+    <li class="gx-cmd-group" role="presentation">Actions</li>
+    <li role="presentation"><button type="button" class="gx-cmd-item" data-gx-open="modalDeploy" data-keywords="deploy release ship"><i class="fa-solid fa-rocket" aria-hidden="true"></i>New deployment<span class="gx-cmd-hint">Opens a dialog</span></button></li>
+    <li role="presentation"><button type="button" class="gx-cmd-item" data-gx-sidebar-toggle data-keywords="collapse expand menu"><i class="fa-solid fa-table-columns" aria-hidden="true"></i>Toggle sidebar</button></li>
+    <li role="presentation"><button type="button" class="gx-cmd-item" data-gx-copy="hx_live_7f3a9c21e" data-keywords="token key secret"><i class="fa-regular fa-copy" aria-hidden="true"></i>Copy API token</button></li>
+  </ul>
+  <div class="gx-cmd-empty" hidden>No commands match.</div>
+  <div class="gx-cmd-footer"><span><kbd class="gx-kbd">↑</kbd><kbd class="gx-kbd">↓</kbd>Move</span><span><kbd class="gx-kbd">Enter</kbd>Run</span><span><kbd class="gx-kbd">Esc</kbd>Close</span></div>
+</dialog>
+
+<script src="../assets/js/gx-glass.js?v=2"></script>
+<script>
+/* ── Showcase data & wiring (not part of the system) ── */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); return el; };
+
+  /* Views via hash */
+  function route() {
+    const v = (location.hash || '#overview').slice(1);
+    const view = $('[data-view="' + v + '"]') ? v : 'overview';
+    $$('[data-view]').forEach((s) => s.classList.toggle('is-current', s.dataset.view === view));
+    $$('.gx-nav-link').forEach((a) => a.removeAttribute('aria-current'));
+    const link = $('.gx-nav-link[data-nav="' + view + '"]');
+    link && link.setAttribute('aria-current', 'page');
+    $('#crumb').textContent = view === 'components' ? 'Components' : 'Overview';
+    if (view === 'overview') drawTraffic();
+  }
+  window.addEventListener('hashchange', route);
+  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) location.hash = g.dataset.go; });
+
+  /* Sparklines: de-emphasis gray line, current point in orange */
+  $$('[data-spark]').forEach((el) => {
+    const v = el.dataset.spark.split(',').map(Number), w = 96, h = 32, p = 4;
+    const min = Math.min(...v), max = Math.max(...v);
+    const pts = v.map((y, i) => [p + (i * (w - 2 * p)) / (v.length - 1), h - p - ((y - min) / (max - min || 1)) * (h - 2 * p)]);
+    el.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    el.appendChild(svg('polyline', { points: pts.map((q) => q.join(',')).join(' '), fill: 'none', stroke: css('--gx-text-4'), 'stroke-width': 1.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    const [lx, ly] = pts[pts.length - 1];
+    el.appendChild(svg('circle', { cx: lx, cy: ly, r: 3.5, fill: css('--gx-orange'), stroke: css('--gx-chart-surface'), 'stroke-width': 2 }));
+  });
+
+  /* Traffic area chart with crosshair tooltip */
+  const hours = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0') + ':00');
+  const wave = (i, base, amp, phase) => Math.round(base + amp * Math.sin(((i - phase) / 24) * Math.PI * 2) + ((i * 37) % 11) * 6);
+  const cur = hours.map((_, i) => Math.max(120, wave(i, 470, 250, 8)));
+  const prev = hours.map((_, i) => Math.max(110, wave(i, 430, 220, 8.5) - 12));
+  cur[14] = 742; prev[14] = 681;
+
+  function drawTraffic() {
+    const host = $('#trafficChart');
+    if (!host || !host.offsetWidth) return;
+    host.innerHTML = '';
+    const W = host.clientWidth, H = Math.max(host.clientHeight, 240), m = { t: 12, r: 12, b: 26, l: 44 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b, yMax = 800;
+    const x = (i) => m.l + (i * iw) / 23, y = (v) => m.t + ih - (v / yMax) * ih;
+    const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H });
+
+    [0, 200, 400, 600, 800].forEach((t) => {
+      root.appendChild(svg('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: 'gx-grid-line' }));
+      const lbl = svg('text', { x: m.l - 8, y: y(t) + 4, 'text-anchor': 'end', class: 'gx-axis-text' }); lbl.textContent = t ? t + 'k' : '0'; root.appendChild(lbl);
+    });
+    (iw < 360 ? [0, 12, 23] : [0, 6, 12, 18, 23]).forEach((i) => { const t = svg('text', { x: x(i), y: H - 6, 'text-anchor': i === 0 ? 'start' : i === 23 ? 'end' : 'middle', class: 'gx-axis-text' }); t.textContent = hours[i]; root.appendChild(t); });
+
+    const line = (d) => d.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1)).join('');
+    const c1 = css('--gx-chart-1'), c2 = css('--gx-chart-2');
+    root.appendChild(svg('path', { d: line(cur) + `L${x(23)},${y(0)}L${x(0)},${y(0)}Z`, fill: c1, 'fill-opacity': .1 }));
+    root.appendChild(svg('path', { d: line(prev), fill: 'none', stroke: c2, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    root.appendChild(svg('path', { d: line(cur), fill: 'none', stroke: c1, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+
+    const cross = svg('line', { y1: m.t, y2: m.t + ih, stroke: css('--gx-text-4'), 'stroke-width': 1, opacity: 0 });
+    const d1 = svg('circle', { r: 4.5, fill: c1, stroke: css('--gx-chart-surface'), 'stroke-width': 2, opacity: 0 });
+    const d2 = svg('circle', { r: 4.5, fill: c2, stroke: css('--gx-chart-surface'), 'stroke-width': 2, opacity: 0 });
+    root.append(cross, d2, d1);
+    host.appendChild(root);
+
+    const tip = document.createElement('div');
+    tip.className = 'gx-chart-tip';
+    host.appendChild(tip);
+    const show = (i) => {
+      cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i));
+      d1.setAttribute('cx', x(i)); d1.setAttribute('cy', y(cur[i]));
+      d2.setAttribute('cx', x(i)); d2.setAttribute('cy', y(prev[i]));
+      [cross, d1, d2].forEach((n) => n.setAttribute('opacity', 1));
+      const diff = cur[i] - prev[i];
+      tip.innerHTML = `<div class="gx-chart-tip-title">${hours[i]}</div>
+        <div class="gx-chart-tip-row"><span class="gx-legend-key" style="--gx-key:${c1}"></span>Last 24h<b>${cur[i]}k</b></div>
+        <div class="gx-chart-tip-row"><span class="gx-legend-key" style="--gx-key:${c2}"></span>Prior 24h<b>${prev[i]}k</b></div>
+        <div class="gx-chart-tip-row gx-text-3" style="margin-top:4px">Change<b>${diff >= 0 ? '+' : '−'}${Math.abs(diff)}k</b></div>`;
+      const left = x(i) + 14 + 170 > W ? x(i) - 14 - tip.offsetWidth : x(i) + 14;
+      tip.style.left = left + 'px'; tip.style.top = m.t + 'px';
+      tip.classList.add('is-visible');
+    };
+    const hide = () => { [cross, d1, d2].forEach((n) => n.setAttribute('opacity', 0)); tip.classList.remove('is-visible'); };
+    root.addEventListener('pointermove', (e) => {
+      const r = root.getBoundingClientRect();
+      const i = Math.round(((e.clientX - r.left - m.l) / iw) * 23);
+      if (i < 0 || i > 23) return hide();
+      show(i);
+    });
+    root.addEventListener('pointerleave', hide);
+  }
+  let rz; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(drawTraffic, 80); }).observe($('#trafficChart'));
+
+  /* Region bars: single series, value at the tip, text in text tokens */
+  const regions = [['eu-west-1', 96], ['us-east-1', 128], ['us-west-2', 141], ['eu-central-1', 152], ['sa-east-1', 236], ['ap-south-1', 311]];
+  $('#regionBars').innerHTML = regions.map(([n, v]) =>
+    `<div class="demo-region" data-gx-tip="${n}: ${v} ms p95"><span class="gx-mono gx-fs-xs gx-text-3">${n}</span>
+      <span class="demo-region-bar" style="--w:${(v / 340) * 82}%"><span></span><b>${v}</b></span></div>`).join('');
+
+  /* Services table rows */
+  const svcs = [
+    ['api-gateway', 'svc_9f2a1c', 'healthy', 'us-east-1', 142, 48210, 2],
+    ['auth', 'svc_1b77de', 'healthy', 'eu-west-1', 88, 21904, 46],
+    ['billing-worker', 'svc_c40e19', 'degraded', 'us-east-1', 418, 3120, 190],
+    ['edge-cache', 'svc_7aa301', 'deploying', 'global', 24, 91233, 0],
+    ['search', 'svc_5e9d02', 'healthy', 'us-west-2', 201, 12877, 380],
+    ['notifications', 'svc_2c81fa', 'healthy', 'eu-central-1', 133, 6540, 720],
+    ['media-transcoder', 'svc_e1d4b8', 'degraded', 'ap-south-1', 611, 840, 1500],
+    ['analytics-ingest', 'svc_93ab57', 'healthy', 'us-east-1', 57, 133402, 95],
+    ['webhooks', 'svc_44cc10', 'healthy', 'us-west-2', 176, 4021, 2880],
+    ['scheduler', 'svc_0d6e3b', 'deploying', 'eu-west-1', 12, 310, 0],
+    ['feature-flags', 'svc_aa1f6c', 'healthy', 'global', 9, 58210, 4320],
+    ['pdf-renderer', 'svc_6b3e90', 'healthy', 'sa-east-1', 389, 211, 10080],
+  ];
+  const tone = { healthy: 'success', degraded: 'warning', deploying: 'accent' };
+  const label = { healthy: 'Healthy', degraded: 'Degraded', deploying: 'Deploying' };
+  const ago = (m) => m === 0 ? 'In progress' : m < 60 ? m + 'm ago' : m < 1440 ? Math.round(m / 60) + 'h ago' : Math.round(m / 1440) + 'd ago';
+  $('#svcBody').innerHTML = svcs.map(([n, id, st, rg, p95, rpm, dep]) => `
+    <tr aria-selected="false">
+      <td class="gx-col-check"><input type="checkbox" class="gx-check" aria-label="Select ${n}"></td>
+      <td data-key="name" data-value="${n}"><div class="gx-cell-main"><span class="gx-icon-chip" aria-hidden="true"><i class="fa-solid fa-cube"></i></span><span><span class="gx-cell-title">${n}</span><button type="button" class="gx-id" style="background:none;border:0;padding:0;cursor:pointer" data-gx-copy="${id}" aria-label="Copy ID ${id}">${id} <i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div></td>
+      <td data-key="status" data-value="${st}"><span class="gx-badge gx-dotted" data-tone="${tone[st]}" ${st !== 'healthy' ? 'data-pulse' : ''}>${label[st]}</span></td>
+      <td data-key="region" data-value="${rg}"><span class="gx-mono gx-fs-xs">${rg}</span></td>
+      <td class="gx-num" data-key="p95" data-value="${p95}">${p95} ms</td>
+      <td class="gx-num" data-key="rpm" data-value="${rpm}">${rpm.toLocaleString('en-US')}</td>
+      <td data-key="deployed" data-value="${dep}" class="gx-text-3">${ago(dep)}</td>
+      <td class="gx-col-actions"><span class="gx-row-actions">
+        <button type="button" class="gx-btn gx-btn-ghost gx-btn-icon gx-btn-sm" aria-label="Logs for ${n}" data-gx-tip="Logs"><i class="fa-solid fa-terminal" aria-hidden="true"></i></button>
+        <button type="button" class="gx-btn gx-btn-ghost gx-btn-icon gx-btn-sm" aria-label="Redeploy ${n}" data-gx-tip="Redeploy" data-gx-toast='{"title":"Redeploying ${n}","message":"Building from the latest commit on main.","tone":"accent"}'><i class="fa-solid fa-rotate" aria-hidden="true"></i></button>
+      </span></td>
+    </tr>`).join('');
+
+  /* Busy button demo */
+  $('#busyBtn').addEventListener('click', (e) => { const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => b.removeAttribute('aria-busy'), 2000); });
+
+  /* Deploy submit → busy → success toast */
+  $('#deployForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = $('#mdSubmit'), svc = $('#mdSvc').value, env = $('input[name="env"]:checked').value;
+    btn.setAttribute('aria-busy', 'true');
+    setTimeout(() => {
+      btn.removeAttribute('aria-busy');
+      GX.modal.close('modalDeploy');
+      GX.toast({ title: 'Deployment started', message: `${svc} → ${env}, building from ${$('#mdBranch').value}.`, tone: 'success', action: { label: 'View logs', onClick: () => GX.toast({ title: 'Opening logs…', tone: 'info', duration: 2000 }) } });
+    }, 1100);
+  });
+
+  /* Type-to-confirm */
+  $('#mxConfirm').addEventListener('input', (e) => { $('#mxGo').disabled = e.target.value.trim() !== 'delete'; });
+  $('#mxGo').addEventListener('click', () => {
+    GX.modal.close('modalDelete');
+    $('#mxConfirm').value = ''; $('#mxGo').disabled = true;
+    GX.toast({ title: 'Services deleted', message: 'Domains will stop resolving within a minute.', tone: 'danger', duration: 6000, action: { label: 'Undo', onClick: () => GX.toast({ title: 'Restored', tone: 'success', duration: 2500 }) } });
+  });
+
+  // Rows are injected before DOMContentLoaded, so GX's own init enhances the table.
+  route();
+})();
+</script>
+</body>
+</html>

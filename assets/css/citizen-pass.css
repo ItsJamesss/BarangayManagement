@@ -1,0 +1,36 @@
+/*
+ * DocuNest - QR Citizen Pass card (includes/citizen-pass.php)
+ * Every size is in cqw (percent of the .cp-wrap width), so the card keeps the
+ * ID-1 proportions (3.375in x 2.125in) at any size: set .cp-wrap to 3.375in for
+ * print, or let it fill its column on screen.
+ * Reference: 1in = 29.63cqw, 1pt = 0.4115cqw, 1px = 0.3086cqw at print size.
+ */
+.cp-wrap { container-type: inline-size; width: 100%; }
+
+.cp-card {
+  aspect-ratio: 3.375 / 2.125; width: 100%;
+  border-radius: 3.556cqw; overflow: hidden; background: #fff; color: #0f172a;
+  border: 1px solid #cbd5e1; display: flex; flex-direction: column; position: relative;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08); break-inside: avoid;
+  font-family: Arial, Helvetica, sans-serif; text-align: left;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.cp-top { background: #1E3A8A; color: #fff; padding: 1.778cqw 2.963cqw; display: flex; align-items: center; gap: 2.074cqw; }
+.cp-top img { width: 10.074cqw; height: 10.074cqw; border-radius: 50%; background: #fff; object-fit: contain; }
+.cp-t1  { font-size: 2.263cqw; letter-spacing: .04em; opacity: .75; }
+.cp-t2  { font-size: 3.292cqw; font-weight: bold; letter-spacing: .02em; }
+.cp-tag { margin-left: auto; font-size: 2.263cqw; font-weight: bold; letter-spacing: .08em; background: #C2410C; padding: .617cqw 1.852cqw; border-radius: .926cqw; white-space: nowrap; }
+
+.cp-body { flex: 1; display: flex; gap: 2.370cqw; padding: 2.370cqw 2.963cqw; align-items: center; min-height: 0; }
+.cp-info { flex: 1; min-width: 0; }
+.cp-photo {
+  width: 18.370cqw; height: 18.370cqw; border-radius: 1.852cqw; background: #EEF2FB; color: #1E3A8A;
+  display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 6.173cqw;
+  object-fit: cover; margin-bottom: 1.481cqw;
+}
+.cp-name { font-size: 3.498cqw; font-weight: bold; line-height: 1.15; color: #0f172a; }
+.cp-meta { font-size: 2.551cqw; color: #334155; line-height: 1.45; margin-top: .617cqw; }
+.cp-meta b { color: #0f172a; }
+.cp-qr { width: 34.963cqw; height: 34.963cqw; flex-shrink: 0; }
+.cp-qr img, .cp-qr canvas { width: 100% !important; height: 100% !important; image-rendering: pixelated; }
+.cp-foot { font-size: 2.058cqw; color: #64748b; padding: 0 2.963cqw 1.481cqw; display: flex; justify-content: space-between; gap: 2cqw; }

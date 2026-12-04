@@ -1,0 +1,36 @@
+# DocuNest - web server rules (Apache / LiteSpeed, e.g. XAMPP and Hostinger)
+
+DirectoryIndex index.php index.html
+Options -Indexes
+
+# Internal folders are never served directly (the app reads them from PHP)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(backups|scratch|database|docs|storage|config|cron|includes)(/|$) - [F,L]
+    RewriteRule ^(admin|resident)/includes(/|$) - [F,L]
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+</IfModule>
+
+# Compress text responses (pages, JSON, CSS, JS, SVG, fonts) - usually 70-85% smaller
+<IfModule mod_deflate.c>
+<IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/javascript
+    AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json
+    AddOutputFilterByType DEFLATE application/xml image/svg+xml font/ttf font/otf application/vnd.ms-fontobject
+    # sync-tick answers first and keeps working afterwards; it needs its exact Content-Length
+    SetEnvIf Request_URI "sync-tick\.php$" no-gzip
+</IfModule>
+</IfModule>
+
+# Let browsers keep static files instead of re-checking them on every page.
+# Our own CSS/JS links carry ?v=<last change> (asset() in config/app.php), so edits still show at once.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|woff2?|ttf|otf|eot|svg|png|jpe?g|gif|webp|ico)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+</IfModule>
+
+# Database dumps, keys, logs and notes
+<FilesMatch "\.(sql|gz|dnbak|pem|key|log|md|bak|ps1|bat|ini|sh)$">
+    Require all denied
+</FilesMatch>

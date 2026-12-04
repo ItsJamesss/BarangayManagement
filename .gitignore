@@ -1,0 +1,34 @@
+# Environment and local configuration
+.env
+config/local.php
+
+# Runtime storage, private keys, IDs, logs, caches, and backups
+storage/keys/
+storage/ids/
+storage/logs/
+storage/cache/
+storage/backups/
+storage/ui-backup-*/
+storage/sync_nonces.json
+
+# User uploads (keep directory .htaccess and official logos)
+assets/uploads/announcements/*
+!assets/uploads/announcements/.htaccess
+assets/uploads/general/*
+!assets/uploads/general/.htaccess
+assets/uploads/profiles/*
+!assets/uploads/profiles/.htaccess
+
+# Local backups, scratch scripts, and generated packages
+backups/
+scratch/
+deploy/*.zip
+database/initial-data.sql
+
+# OS / Editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.claude/
+

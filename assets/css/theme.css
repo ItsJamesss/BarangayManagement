@@ -1,0 +1,271 @@
+/* ============================================================
+   DocuNest — Theme  v9.0  "Navy & Orange" (light only)
+
+   Brand palette
+     Navy Blue  #1E3A8A   primary actions, links, sidebar
+     Orange     #F97316   accent: active markers, highlights, glows
+     Canvas     #F3F6FB   cool mist (navy-tinted), dot grid + orange/navy light
+     Card       #FFFFFF   cards, panels, dialogs
+     Text       #334155   body text
+     Secondary  #64748B   icons, secondary buttons, placeholders on white
+     Success    #16A34A   status fills, dots, icons
+     Danger     #DC2626   destructive buttons, status fills
+
+   Contrast (WCAG 2.2). The brand hexes are used as-is for fills,
+   icons and markers. Where a brand color is too light to carry
+   text, a deeper step of the same hue is used for that text only:
+     white on navy 10.4:1 · text on canvas 9.6:1 · text on white 10.4:1
+     orange text → #C2410C (5.2:1 white, 4.8:1 canvas)   [#F97316 is 2.8:1]
+     muted text  → #56657A (5.5:1 canvas)               [#64748B is 4.4:1 on canvas]
+     success text/buttons → #15803D / #166534          [white on #16A34A is 3.3:1]
+     text on orange fills → #1E293B (5.2:1)             [never white]
+   Light only: the admin's dark-glass mode was retired on 2026-10-02.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --brand-navy:      #1E3A8A;
+  --brand-orange:    #F97316;
+  --brand-canvas:    #F3F6FB;
+  --brand-white:     #FFFFFF;
+  --brand-text:      #334155;
+  --brand-secondary: #64748B;
+  --brand-success:   #16A34A;
+  --brand-danger:    #DC2626;
+
+  /* Navy scale: sidebar, heroes, sign-in panel */
+  --navy-950: #0F1E4A;
+  --navy-900: #1E3A8A;
+  --navy-800: #23418F;
+  --navy-700: #2D4FB3;
+  --navy:     var(--navy-900);
+  --navy-2:   var(--navy-950);
+
+  /* Primary = navy. White text 10.4:1. */
+  --primary:               #1E3A8A;
+  --primary-dark:          #172F72;   /* hover */
+  --primary-darker:        #11255C;   /* pressed */
+  --primary-light:         #EEF2FB;
+  --primary-light-2:       #DCE4F7;
+  --primary-border:        #C3D0F0;
+  --primary-border-strong: #1E3A8A;
+  --primary-glow:          rgba(30,58,138,.22);
+  --on-primary:            #FFFFFF;
+
+  /* Accent = orange */
+  --orange:          #F97316;   /* fills, markers, glows */
+  --orange-hover:    #EA580C;
+  --orange-text:     #C2410C;   /* orange text on light surfaces */
+  --orange-soft:     #FFEDD5;
+  --orange-border:   #FDBA74;
+  --orange-glow:     rgba(249,115,22,.30);
+  --on-orange:       #1E293B;   /* text on orange fills: 5.2:1 */
+  --accent:          var(--orange);
+  --accent-bright:   #C2410C;   /* focus outlines and active text on light surfaces */
+  --accent-strong:   #C2410C;
+  --accent-soft:     #FFEDD5;
+  --accent-border:   #FDBA74;
+
+  /* Former "silver" detail tokens, now warm neutrals */
+  --silver:      #CBD5E1;
+  --silver-grad: linear-gradient(135deg, #FFFFFF 0%, #FFE8D2 60%, #FDBA74 100%);
+
+  /* Text */
+  --ink:            #1E293B;
+  --text-heading:   #1E293B;   /* 13.5:1 on canvas */
+  --text-primary:   #334155;   /*  9.6:1 on canvas, 10.4:1 on white */
+  --text-secondary: #334155;
+  --text-body:      #334155;
+  --text-muted:     #56657A;   /*  5.5:1 on canvas — lightest readable text */
+  --text-faint:     #64748B;   /*  4.8:1 on white — placeholders, captions on cards */
+
+  /* Surfaces */
+  --bg-body:       #F3F6FB;
+  /* Canvas: orange light top-right, navy light bottom-left, and a faint navy
+     dot grid that fades out down the page. Layers listed top to bottom. */
+  --canvas-glow:
+    radial-gradient(1000px 620px at 104% -12%, rgba(249,115,22,.11), transparent 62%),
+    radial-gradient(900px 620px at -12% 112%, rgba(30,58,138,.09), transparent 62%),
+    linear-gradient(180deg, rgba(243,246,251,0) 0, #F3F6FB 640px),
+    radial-gradient(rgba(30,58,138,.10) 1px, transparent 1.4px);
+  --canvas-size:   auto, auto, auto, 22px 22px;
+  --canvas-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  --bg-card:       #FFFFFF;
+  --surface-solid: #FFFFFF;
+  --surface-2:     #F8FAFD;
+  --bg-light:      #F8FAFD;
+  --bg-hover:      #EEF2F9;
+  --neutral-bg:    #F1F5F9;
+  --neutral-fg:    #334155;
+  --input-bg:      #FFFFFF;
+  --btn-secondary-bg: #FFFFFF;
+
+  /* Borders */
+  --border:         #E3E8F2;
+  --border-subtle:  #EDF1F7;
+  --border-dark:    #D3DBE8;
+  --border-strong:  #7C8799;   /* form fields: 3.6:1 on white, 3.3:1 on canvas */
+  --border-hover:   #475569;
+  --glass-border:   #E3E8F2;
+
+  /* Glass (frosted white over the canvas) */
+  --glass-blur:      14px;
+  --card-blur:       0px;
+  --glass-highlight: inset 0 1px 0 rgba(255,255,255,.7);
+  --topbar-bg:       rgba(255,255,255,.82);
+
+  /* Status (text on tint ≥ 4.5:1) */
+  --success: #15803D;  --success-dark: #166534;  --success-darker: #14532D;
+  --success-fg: #166534;  --success-bg: #DCFCE7;  --success-bg-2: #BBF7D0;  --success-border: #86EFAC;
+  --success-solid: #16A34A;   /* dots, icons, progress */
+  --warning: #B45309;
+  --warning-fg: #92400E;  --warning-bg: #FFFBEB;  --warning-border: #FCD34D;
+  --danger: #DC2626;  --danger-dark: #B91C1C;  --danger-darker: #991B1B;
+  --danger-fg: #B91C1C;  --danger-bg: #FEF2F2;  --danger-border: #FCA5A5;
+  --info: #1E3A8A;  --info-dark: #172F72;
+  --info-fg: #1E3A8A;  --info-bg: #EEF2FB;  --info-border: #C3D0F0;
+  --on-success: #FFFFFF;   /* on #15803D: 5.0:1 */
+
+  /* Charts — validated on white (OKLCH band, chroma, CVD ΔE ≥ 10, ≥ 3:1).
+     Fixed order: navy, orange, teal, violet, pink, ochre. */
+  --chart-1: #2F52B8; --chart-2: #E06410; --chart-3: #0B8C80;
+  --chart-4: #8155E0; --chart-5: #C8478F; --chart-6: #A07A12;
+  --chart-grid: #E9EEF6; --chart-text: #56657A; --chart-tooltip: #1E293B;
+
+  /* Sidebar: always navy */
+  --sidebar-bg:      #1E3A8A;
+  --sidebar-surface: #2D4FB3;
+  --sidebar-hover:   rgba(255,255,255,.08);
+  --sidebar-active:  rgba(249,115,22,.18);
+  --sidebar-text:    #E6ECFA;   /* 9.0:1 on navy */
+  --sidebar-muted:   #BFCBEA;   /* 6.4:1 on navy */
+  --sidebar-border:  rgba(255,255,255,.12);
+  --sidebar-width:   272px;
+
+  /* Typography */
+  --font-sans: 'Manrope', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-xs:   .8125rem;  /* 13px — minimum */
+  --fs-sm:   .875rem;   /* 14px */
+  --fs-base: .9375rem;  /* 15px */
+  --fs-md:   1.0625rem; /* 17px */
+  --fs-lg:   1.25rem;   /* 20px */
+  --fs-xl:   1.625rem;  /* 26px */
+  --fs-2xl:  2rem;      /* 32px */
+
+  /* Spacing (8px grid) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 40px; --space-8: 48px;
+
+  /* Shape */
+  --radius-sm:   8px;
+  --radius:      12px;
+  --radius-lg:   18px;
+  --card-radius: 16px;
+  --btn-radius:  10px;
+  --control-h:    44px;
+  --control-h-sm: 36px;
+  --topbar-height: 68px;
+
+  /* Elevation: navy-tinted, layered */
+  --shadow-xs: 0 1px 2px rgba(30,41,59,.06);
+  --shadow-sm: 0 1px 2px rgba(30,41,59,.05), 0 4px 12px -4px rgba(30,41,59,.08);
+  --shadow:    0 2px 4px -1px rgba(30,41,59,.06), 0 8px 20px -8px rgba(30,41,59,.12);
+  --shadow-md: 0 4px 10px -4px rgba(30,41,59,.08), 0 16px 32px -14px rgba(30,41,59,.16);
+  --shadow-lg: 0 18px 40px -14px rgba(30,41,59,.22), 0 4px 10px -6px rgba(30,41,59,.08);
+  --shadow-xl: 0 30px 60px -20px rgba(30,41,59,.30);
+  --shadow-2xl: 0 2px 4px -1px rgba(30,41,59,.06), 0 8px 20px -8px rgba(30,41,59,.12);
+  --glow-emerald: 0 0 0 1px var(--orange-border), 0 6px 16px -6px var(--orange-glow);   /* name kept for old rules */
+  --glow-orange:  var(--glow-emerald);
+  --shadow-colored: 0 0 0 3px var(--primary-glow);
+  --focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--primary);
+
+  /* Motion */
+  --ease:            cubic-bezier(.2,.8,.2,1);
+  --transition:      all .2s var(--ease);
+  --transition-fast: all .14s var(--ease);
+
+  /* Misc surfaces */
+  --skeleton-hi: rgba(30,41,59,.06);
+  --map-bg: #EAF0F7;
+  --overlay: rgba(15,30,74,.55);
+  --tone-violet-bg: #F3F0FD; --tone-violet-fg: #5B3CC4;
+  --tone-teal-bg:   #E6F5F2; --tone-teal-fg:   #0B6B5E;
+
+  /* Bootstrap bridges */
+  --bs-body-font-family: var(--font-sans);
+  --bs-body-color: #334155;
+  --bs-body-bg: #F3F6FB;
+  --bs-emphasis-color: #1E293B;
+  --bs-heading-color: #1E293B;
+  --bs-secondary-color: #56657A;
+  --bs-secondary-bg: #F8FAFD;
+  --bs-tertiary-bg: #EEF2F9;
+  --bs-border-color: #E3E8F2;
+  --bs-primary: #1E3A8A;
+  --bs-primary-rgb: 30,58,138;
+  --bs-link-color: #1E3A8A;
+  --bs-link-color-rgb: 30,58,138;
+  --bs-link-hover-color: #11255C;
+  --bs-link-hover-color-rgb: 17,37,92;
+  --bs-success-rgb: 21,128,61;
+  --bs-danger-rgb: 220,38,38;
+  --bs-warning-rgb: 180,83,9;
+  --bs-info-rgb: 30,58,138;
+  --bs-focus-ring-color: rgba(30,58,138,.30);
+
+  /* Bootstrap's subtle chips follow the theme */
+  --bs-primary-bg-subtle: var(--primary-light);   --bs-primary-border-subtle: var(--primary-border);   --bs-primary-text-emphasis: var(--primary-dark);
+  --bs-success-bg-subtle: var(--success-bg);      --bs-success-border-subtle: var(--success-border);   --bs-success-text-emphasis: var(--success-fg);
+  --bs-info-bg-subtle:    var(--info-bg);         --bs-info-border-subtle:    var(--info-border);      --bs-info-text-emphasis:    var(--info-fg);
+  --bs-warning-bg-subtle: var(--warning-bg);      --bs-warning-border-subtle: var(--warning-border);   --bs-warning-text-emphasis: var(--warning-fg);
+  --bs-danger-bg-subtle:  var(--danger-bg);       --bs-danger-border-subtle:  var(--danger-border);    --bs-danger-text-emphasis:  var(--danger-fg);
+  --bs-secondary-bg-subtle: var(--neutral-bg);    --bs-secondary-border-subtle: var(--border-dark);    --bs-secondary-text-emphasis: var(--neutral-fg);
+}
+
+/* ── Portal (public site) ──────────────────────────────────
+   index, register, request-certificate, track-request, verify,
+   login, forgot-password and setup use
+   <html data-theme="portal" data-bs-theme="light">.
+   Same palette as the admin; only portal-specific shape tokens differ. */
+html[data-theme="portal"] {
+  color-scheme: light;
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Portal rules still read these names; they now map to the brand */
+  --gray-50:  #F8FAFD;
+  --gray-100: #EEF2F9;
+  --gray-200: #E3E8F2;
+  --gray-300: #D3DBE8;
+  --green-50:  #EEF2FB;
+  --green-100: #DCE4F7;
+  --green-700: #1E3A8A;
+  --green-800: #172F72;
+  --green-900: #11255C;
+
+  --navy-950: #0F1E4A;  --navy-900: #1E3A8A;  --navy-800: #23418F;  --navy-700: #2D4FB3;  --navy: #1E3A8A;
+
+  --surface-2:     #F8FAFD;
+  --text-faint:    #56657A;
+
+  --border-strong: #7C8799;
+
+  --success: #15803D; --success-fg: #166534; --success-bg: #DCFCE7; --success-border: #86EFAC;
+  --warning: #B45309; --warning-fg: #92400E; --warning-bg: #FFFBEB; --warning-border: #FCD34D;
+  --danger:  #DC2626; --danger-fg:  #B91C1C; --danger-bg:  #FEF2F2; --danger-border:  #FCA5A5;
+  --info:    #1E3A8A; --info-fg:    #1E3A8A; --info-bg:    #EEF2FB; --info-border:    #C3D0F0;
+
+  --shadow-xs: none;
+  --shadow-sm: 0 1px 2px rgba(30,41,59,.05);
+  --shadow:    0 1px 3px rgba(30,41,59,.07);
+  --shadow-md: 0 4px 12px rgba(30,41,59,.08);
+  --shadow-lg: 0 12px 32px -12px rgba(30,41,59,.20);
+
+  --radius-sm: 6px; --radius: 10px; --card-radius: 12px; --btn-radius: 8px;
+
+  --bs-primary-text-emphasis: var(--green-800);
+}
